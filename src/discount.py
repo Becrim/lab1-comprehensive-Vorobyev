@@ -1,22 +1,22 @@
-import os
+BASE_THRESHOLD = 15000
+BASE_RATE = 0.85
+SUMMER_BONUS = 500
+VIP_RATE = 0.90
+TIER_RATES = {1: 0.97, 2: 0.93}
+MAX_DISCOUNT_FLOOR = 0.70
 
 
 def calculate_cart_total(cart_sum, tier, promos):
     price = cart_sum
-    if cart_sum > 15000:
-        price = cart_sum * 0.85
+    if cart_sum > BASE_THRESHOLD:
+        price = cart_sum * BASE_RATE
     for p in promos:
         if p == "SUMMER":
-            price = price - 500
+            price = price - SUMMER_BONUS
         elif p == "VIP":
-            price = price * 0.90
-    if tier == 1:
-        price = price * 0.97
-    elif tier == 2:
-        price = price * 0.93
-    if price < cart_sum * 0.70:
-        price = cart_sum * 0.70
+            price = price * VIP_RATE
+    price = price * TIER_RATES.get(tier, 1)
+    floor = cart_sum * MAX_DISCOUNT_FLOOR
+    if price < floor:
+        price = floor
     return price
-
-
-LONG_LINE = "this line is intentionally longer than eighty characters to break flake8"
