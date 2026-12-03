@@ -77,9 +77,9 @@ Pull Request: https://github.com/Becrim/lab1-comprehensive-Vorobyev/pull/2
 
 Диаграмма деятельности для `calculate_cart_total`:
 
-![UML Diagram](docs/uml_diagram.png)
+![UML Diagram](https://github.com/Becrim/lab1-comprehensive-Vorobyev/blob/feature/review-plan/docs/uml_diagram.png?raw=true)
 
-[UML Diagram](docs/uml_diagram.png)
+[UML Diagram](https://github.com/Becrim/lab1-comprehensive-Vorobyev/blob/feature/review-plan/docs/uml_diagram.png?raw=true)
 
 Выявленные «запахи кода» в legacy-фрагменте:
 - Магические числа (15000, 0.85, 500, 0.90, 0.97, 0.93, 0.70) без названий.
